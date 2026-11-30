@@ -91,7 +91,7 @@ jobs:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           PUBLISHED_VERSION: ${{ steps.release.outputs.version }}
-        run: pnpm ga:notify success "[@${GITHUB_REPOSITORY}] Released v${PUBLISHED_VERSION}"
+        run: pnpm ga:notify success "[${GITHUB_REPOSITORY}] Released v${PUBLISHED_VERSION}"
 
       - name: Notify release skipped
         if: steps.release.outputs.version == ''
@@ -99,7 +99,7 @@ jobs:
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-        run: pnpm ga:notify info "[@${GITHUB_REPOSITORY}] No new version to release."
+        run: pnpm ga:notify info "[${GITHUB_REPOSITORY}] No new version to release."
 
       - name: Notify release failed
         if: failure() && steps.release.outcome != 'success'
@@ -107,4 +107,4 @@ jobs:
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-        run: 'pnpm ga:notify error "[@${GITHUB_REPOSITORY}] Release failed. Logs: $RUN_URL"'
+        run: 'pnpm ga:notify error "[${GITHUB_REPOSITORY}] Release failed. Logs: $RUN_URL"'
