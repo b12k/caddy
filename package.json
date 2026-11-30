@@ -54,7 +54,6 @@
     "husky:pre-commit": "lint-staged",
     "husky:pre-push": "branch-name-lint",
     "postinstall": "node scripts/postinstall.js",
-    "prepack": "run-p check build",
     "prepare": "husky",
     "release": "release-it --preRelease=v"
   },
