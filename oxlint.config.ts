@@ -19,6 +19,7 @@ export default defineConfig({
       files: ['**/*.config.ts', '.release-it.ts'],
       rules: { 'import/no-anonymous-default-export': 'off', 'import/no-default-export': 'off' },
     },
+    { files: ['.github/actions/**/*.ts'], rules: { 'typescript/array-type': ['error', { default: 'generic' }] } },
   ],
   plugins: ['import', 'node', 'oxc', 'promise', 'typescript', 'unicorn'],
   rules: {

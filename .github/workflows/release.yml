@@ -10,34 +10,54 @@ concurrency:
   group: release
   cancel-in-progress: false
 
-permissions:
-  contents: write
-  id-token: write
-
 env:
   GIT_USER_EMAIL: ${{ vars.GIT_USER_EMAIL }}
   GIT_USER_NAME: ${{ vars.GIT_USER_NAME }}
   GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
   RELEASE_IT_PUSH_REPO: git@github.com:${{ github.repository }}.git
   RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
-  TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-  TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
   PNPM_CONFIG_VERIFY_DEPS_BEFORE_RUN: false
 
 jobs:
+  pr:
+    name: Detect PR merge
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    permissions:
+      actions: read
+      contents: read
+      pull-requests: read
+    outputs:
+      checked: ${{ steps.detect.outputs.checked }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          sparse-checkout: .github/actions/detect-pr-merge
+      - id: detect
+        uses: ./.github/actions/detect-pr-merge
+
+  check:
+    needs: pr
+    if: ${{ !cancelled() && needs.pr.outputs.checked != 'true' }}
+    permissions:
+      contents: read
+    uses: ./.github/workflows/check.yml
+
   release:
     name: Release
+    needs: [pr, check]
+    if: ${{ !cancelled() && (needs.pr.outputs.checked == 'true' || needs.check.result == 'success') }}
     runs-on: ubuntu-26.04
+    permissions:
+      contents: write
+      id-token: write
 
     steps:
       - name: Checkout
         uses: actions/checkout@v6
         with:
           fetch-depth: 0
-
-      - name: Get node version
-        id: nvm
-        run: echo "version=$(tr -d '[:space:]' < .nvmrc)" >> "$GITHUB_OUTPUT"
 
       - name: Setup pnpm
         uses: pnpm/setup@v2
@@ -64,16 +84,27 @@ jobs:
         id: release
         run: pnpm release --ci '--hooks.after:release=echo "version=${version}" >> "$GITHUB_OUTPUT"'
 
-      - name: Notify release succeeded
-        if: success() && steps.release.outputs.version != ''
+      - name: Notify release version
+        if: steps.release.outputs.version != ''
+        continue-on-error: true
         env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           PUBLISHED_VERSION: ${{ steps.release.outputs.version }}
-        run: pnpm ga:notify success "[@b12k/caddy] Published $PUBLISHED_VERSION."
+        run: pnpm ga:notify success "[${GITHUB_REPOSITORY}] Released v${PUBLISHED_VERSION}"
 
       - name: Notify release skipped
-        if: success() && steps.release.outputs.version == ''
-        run: pnpm ga:notify info "[@b12k/caddy] No new version to release."
+        if: steps.release.outputs.version == ''
+        continue-on-error: true
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: pnpm ga:notify info "[${GITHUB_REPOSITORY}] No new version to release."
 
       - name: Notify release failed
-        if: failure()
-        run: 'pnpm ga:notify error "[@b12k/caddy] Release failed. Logs: $RUN_URL"'
+        if: failure() && steps.release.outcome != 'success'
+        continue-on-error: true
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: 'pnpm ga:notify error "[${GITHUB_REPOSITORY}] Release failed. Logs: $RUN_URL"'

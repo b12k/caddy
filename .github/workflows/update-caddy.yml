@@ -68,12 +68,12 @@ jobs:
 
       - name: Notify Caddy updated
         if: success() && steps.changes.outputs.updated == 'true'
-        run: pnpm ga:notify success "[@b12k/caddy] Caddy updated."
+        run: pnpm ga:notify success "[${GITHUB_REPOSITORY}] Caddy updated."
 
       - name: Notify Caddy not changed
         if: success() && steps.changes.outputs.updated == 'false'
-        run: pnpm ga:notify info "[@b12k/caddy] Caddy not changed."
+        run: pnpm ga:notify info "[${GITHUB_REPOSITORY}] Caddy not changed."
 
       - name: Notify Caddy update failed
         if: failure()
-        run: 'pnpm ga:notify error "[@b12k/caddy] Caddy update failed. Logs: $RUN_URL"'
+        run: 'pnpm ga:notify error "[${GITHUB_REPOSITORY}] Caddy update failed. Logs: $RUN_URL"'
