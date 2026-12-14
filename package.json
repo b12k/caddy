@@ -1,6 +1,6 @@
 {
   "name": "@b12k/caddy",
-  "version": "2.11.9-v.26",
+  "version": "2.11.9-v.27",
   "description": "The missing NPM wrapper for Caddy",
   "keywords": [
     "automatic-https",
