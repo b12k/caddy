@@ -192,8 +192,8 @@ importers:
         specifier: 12.23.0
         version: 12.23.0
       tar:
-        specifier: 8.1.12
-        version: 8.1.12
+        specifier: 8.2.0
+        version: 8.2.0
       update-notifier:
         specifier: 7.3.1
         version: 7.3.1
@@ -208,11 +208,11 @@ importers:
         specifier: 12.0.2
         version: 12.0.2(conventional-commits-filter@6.0.1)(conventional-commits-parser@7.1.2)(release-it@21.3.0(@types/node@26.6.12))
       '@rslib/core':
-        specifier: 1.1.3
-        version: 1.1.3(typescript@7.1.2)
+        specifier: 1.1.4
+        version: 1.1.4(typescript@7.1.2)
       '@rspress/core':
-        specifier: 2.2.0
-        version: 2.2.0(@rspack/core@2.3.7(@swc/helpers@0.5.24))(micromark-util-types@2.0.3)(micromark@4.0.3)
+        specifier: 2.2.1
+        version: 2.2.1(@rspack/core@2.3.7(@swc/helpers@0.5.24))(micromark-util-types@2.0.3)(micromark@4.0.3)
       '@types/node':
         specifier: 26.6.12
         version: 26.6.12
@@ -1204,8 +1204,8 @@ packages:
       '@rsbuild/core':
         optional: true
 
-  '@rslib/core@1.1.3':
-    resolution: {integrity: sha512-hwfYi7iHBVvBPBoKzXW1ubfIvg6z5qdU/45MfwIRKQysdkO0HbFKwGLGLxsOKQ/D+G01OOefnt24dTDDEcxc5Q==}
+  '@rslib/core@1.1.4':
+    resolution: {integrity: sha512-rS+HrQ9cCaLqSADOFBgZlNghe697wlSIIawXUeya+iyYvGJzI0+O7r1S6/SahYOmLaXt7b8jIheA/iH+AC+8fw==}
     engines: {node: ^20.19.0 || >=22.12.0}
     hasBin: true
     peerDependencies:
@@ -1318,13 +1318,13 @@ packages:
       '@rspack/core':
         optional: true
 
-  '@rspress/core@2.2.0':
-    resolution: {integrity: sha512-yVitaSRwvlSgC7H7QiRZJZgeXPNdDcFtraj7YMddltSnfG2oxC9DsbsVOe5dLyP2ElDDi9y/FRCsoGSxZ+DYYQ==}
+  '@rspress/core@2.2.1':
+    resolution: {integrity: sha512-bIkYRF88h/ZcYVp0alcBqJ6H42U7irkqq3N4PgB26L51O1nyeACqXBOfXqeqxRPbYcEJokkSlKeUntKfKGNwNA==}
     engines: {node: ^20.19.0 || >=22.12.0}
     hasBin: true
 
-  '@rspress/shared@2.2.0':
-    resolution: {integrity: sha512-dFoAnw6Mdx8cMAOl2XJwNXgfGPVd6xjmpBmB7Ht0biUSHNLa/RT6iA/IyoEPQdRKb/zoUDSlazSg1Cyh6mN9Vg==}
+  '@rspress/shared@2.2.1':
+    resolution: {integrity: sha512-xV9LJy48c54JoGq/Qk6viKFB1oCxQ2AJuXQONJCnyM1rn1qdiehoWMR/4P3QZHP0+uDVA3opOtaf3a0PS7yLCA==}
 
   '@shikijs/core@4.8.2':
     resolution: {integrity: sha512-rMESIYZqufQXLjyBv2L+wZyXLmzS7/GEs0+XMCbiVO9jEBSYWWXZ83HZvCMtJPyrDQ0yQgUafBGQQa2//Hd9Rg==}
@@ -3217,8 +3217,8 @@ packages:
     resolution: {integrity: sha512-XQBQ3I8W1Cge0Seh+6gjj03LbmRFWuoszgK9ooCpwYIrhhoO80pfq4cUkU5DkknwfOfFteRwlZ56PYOGYyFWdg==}
     engines: {node: '>= 4'}
 
-  rsbuild-plugin-dts@1.1.3:
-    resolution: {integrity: sha512-vQhKcUSomm5K2xQ55vZb7vgSelpo5Ex5j9rUZSiOqQPNrpRTBQfhn2i7+nYYWFHAzaBkcYrddraVEfUR2fW7iw==}
+  rsbuild-plugin-dts@1.1.4:
+    resolution: {integrity: sha512-93CZV5qZTF+yMm0dkccd+oIe/c1QUMoAc3aSx7jr96bG59I0fVcbS1zns06fRL50hb+zHq+zwA3zkzk7UQ8/SQ==}
     engines: {node: ^20.19.0 || >=22.12.0}
     peerDependencies:
       '@microsoft/api-extractor': ^7
@@ -3359,8 +3359,8 @@ packages:
     resolution: {integrity: sha512-yEFYrVhod+hdNyx7g5Bnkkb0G6si8HJurOoOEgC8B/O0uXLHlaey/65KRv6cuWBNhBgHKAROVpc7QyYqE5gFng==}
     engines: {node: '>=20'}
 
-  tar@8.1.12:
-    resolution: {integrity: sha512-4XjYPYgLAbjmPxcXv/3CNUO3aNJ17yVhYGbGLlI7ZUnT9BU8Jy24Vs1+6IhLzx3DGPdTom1SNkuvvXblX4CH2w==}
+  tar@8.2.0:
+    resolution: {integrity: sha512-vxGfN5kBxjZVoLlDE+kbbPdhK1rwJNuY4mnltxJwXEaaxm4lxL6NfAmPdZtfPfSFnzfx61PRypIhthZrjI+U8g==}
     engines: {node: '>=22'}
 
   tinyexec@1.3.1:
@@ -4329,10 +4329,10 @@ snapshots:
     transitivePeerDependencies:
       - '@rspack/core'
 
-  '@rslib/core@1.1.3(typescript@7.1.2)':
+  '@rslib/core@1.1.4(typescript@7.1.2)':
     dependencies:
       '@rsbuild/core': 2.3.10
-      rsbuild-plugin-dts: 1.1.3(@rsbuild/core@2.3.10)(typescript@7.1.2)
+      rsbuild-plugin-dts: 1.1.4(@rsbuild/core@2.3.10)(typescript@7.1.2)
     optionalDependencies:
       typescript: 7.1.2
     transitivePeerDependencies:
@@ -4415,14 +4415,14 @@ snapshots:
     optionalDependencies:
       '@rspack/core': 2.3.7(@swc/helpers@0.5.24)
 
-  '@rspress/core@2.2.0(@rspack/core@2.3.7(@swc/helpers@0.5.24))(micromark-util-types@2.0.3)(micromark@4.0.3)':
+  '@rspress/core@2.2.1(@rspack/core@2.3.7(@swc/helpers@0.5.24))(micromark-util-types@2.0.3)(micromark@4.0.3)':
     dependencies:
       '@fumari/image-size': 0.1.1
       '@mdx-js/mdx': 3.1.1
       '@mdx-js/react': 3.1.1(@types/react@19.3.4)(react@19.3.1)
       '@rsbuild/core': 2.3.10
       '@rsbuild/plugin-react': 2.1.1(@rsbuild/core@2.3.10)(@rspack/core@2.3.7(@swc/helpers@0.5.24))
-      '@rspress/shared': 2.2.0
+      '@rspress/shared': 2.2.1
       '@shikijs/rehype': 4.8.2
       '@shikijs/transformers': 4.8.2
       '@types/mdast': 4.0.4
@@ -4468,7 +4468,7 @@ snapshots:
       - micromark-util-types
       - supports-color
 
-  '@rspress/shared@2.2.0':
+  '@rspress/shared@2.2.1':
     dependencies:
       '@rsbuild/core': 2.3.10
       '@shikijs/rehype': 4.8.2
@@ -6770,7 +6770,7 @@ snapshots:
 
   retry@0.13.1: {}
 
-  rsbuild-plugin-dts@1.1.3(@rsbuild/core@2.3.10)(typescript@7.1.2):
+  rsbuild-plugin-dts@1.1.4(@rsbuild/core@2.3.10)(typescript@7.1.2):
     dependencies:
       '@rsbuild/core': 2.3.10
       '@swc-next/parser': 0.11.0
@@ -6904,7 +6904,7 @@ snapshots:
 
   tagged-tag@1.0.0: {}
 
-  tar@8.1.12: {}
+  tar@8.2.0: {}
 
   tinyexec@1.3.1: {}
 
